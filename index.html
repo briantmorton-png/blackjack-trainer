@@ -214,18 +214,49 @@
   #playerRow.overlap .card + .card { margin-left:-56px; margin-top:26px; transform:rotate(4deg); }
   #playerRow.overlap .card:first-child { transform:rotate(-3deg); }
 
-  /* Toolbar + Focus filter + End Session modal */
-  .toolbar { display:flex; gap:8px; justify-content:center; margin-top:8px; }
-  .toolbar .revBtn { flex:1; max-width:130px; padding:8px 6px; }
+  /* Toolbar + Focus filter + Soft multi-select + Quiz HUD + Modals */
+  .toolbar { display:flex; gap:6px; justify-content:center; margin:8px auto 0; width:100%; max-width:406px; }
+  .toolbar .revBtn { flex:1; padding:8px 4px; font-size:12px; white-space:nowrap; }
+  .toolbar .endBtn { flex:1.35; }
+  .quizBtn { border-color:rgba(234,179,8,.5)!important; color:#f5d35a!important; }
   .focusBar { display:flex; gap:3px; margin:6px auto 0; width:100%; max-width:406px; padding:3px;
               background:var(--surface); border:1px solid var(--line); border-radius:10px; }
   .fBtn { flex:1; background:transparent; border:1px solid transparent; border-radius:7px; color:var(--muted);
           font-size:12px; font-weight:700; padding:6px 4px; }
   .fBtn.active { background:rgba(45,212,191,.16); color:var(--accent); border-color:rgba(45,212,191,.45); }
+
+  /* Soft hand multi-select */
+  .softBar { display:none; grid-template-columns:repeat(5,1fr); gap:4px; margin:6px auto 0; width:100%; max-width:406px; }
+  #strategy.soft-open:not(.in-quiz) .softBar { display:grid; }
+  .sBtn { background:var(--surface); border:1px solid var(--line); border-radius:7px; color:var(--muted);
+          font-size:12px; font-weight:700; padding:5px 2px; }
+  .sBtn.active { background:rgba(45,212,191,.16); color:var(--accent); border-color:rgba(45,212,191,.5); }
+  .sBtn.util { background:rgba(255,255,255,.04); color:#9aa4af; border-style:dashed; }
+  #strategy.soft-open:not(.in-quiz) .label { margin:4px 0 2px; }
+  #strategy.soft-open:not(.in-quiz) .info { margin-top:4px; }
+  #strategy.soft-open:not(.in-quiz) .card:not(.big) { width:84px; height:118px; font-size:17px; }
+  #strategy.soft-open:not(.in-quiz) #playerRow.overlap .card + .card { margin-left:-46px; margin-top:18px; }
+  #strategy.soft-open:not(.in-quiz) .actions button { height:62px; font-size:20px; }
+  #strategy.soft-open:not(.in-quiz) .actions .surrender { height:44px!important; font-size:16px!important; }
+
+  /* Quiz HUD */
+  .quizHud { display:none; width:100%; max-width:406px; margin:0 auto; background:var(--surface);
+             border:1px solid rgba(234,179,8,.35); border-radius:12px; padding:8px 10px; }
+  #strategy.in-quiz .quizHud { display:block; }
+  #strategy.in-quiz .stats, #strategy.in-quiz .toolbar, #strategy.in-quiz .focusBar { display:none; }
+  .quizHud .qTop { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; }
+  .quizHud .qTag { background:rgba(234,179,8,.18); color:#f5d35a; border:1px solid rgba(234,179,8,.45);
+                   border-radius:6px; padding:2px 6px; font-weight:800; font-size:11px; letter-spacing:.5px; }
+  .quizHud .qStat { color:var(--muted); } .quizHud .qStat b { color:var(--text); }
+  .quizHud .qExit { background:rgba(229,72,77,.14); border:1px solid rgba(229,72,77,.45); color:#ff8085;
+                    border-radius:7px; padding:4px 8px; font-size:11px; font-weight:700; }
+  .qBar { height:5px; background:rgba(255,255,255,.08); border-radius:99px; overflow:hidden; margin-top:7px; }
+  .qBar > div { height:100%; width:0%; background:var(--accent); transition:width .2s; }
+
   @media (max-height:760px) {
     .view { padding:8px 12px; }
     .toolbar { margin-top:5px; }
-    .toolbar .revBtn { padding:6px 5px; }
+    .toolbar .revBtn { padding:6px 3px; }
     .focusBar { margin-top:5px; }
     .fBtn { padding:5px 4px; }
     .label { margin:3px 0 2px; font-size:11px; }
@@ -235,19 +266,49 @@
     .actions { gap:6px; }
     .actions button { height:56px; font-size:19px; }
     .actions .surrender { height:42px!important; font-size:15px!important; }
+    #strategy.soft-open:not(.in-quiz) .softBar { margin-top:4px; gap:3px; }
+    #strategy.soft-open:not(.in-quiz) .sBtn { padding:4px 1px; font-size:11px; }
+    #strategy.soft-open:not(.in-quiz) .card:not(.big) { width:68px; height:96px; font-size:14px; }
+    #strategy.soft-open:not(.in-quiz) #playerRow.overlap .card + .card { margin-left:-36px; margin-top:12px; }
+    #strategy.soft-open:not(.in-quiz) .actions button { height:48px; font-size:18px; }
+    #strategy.soft-open:not(.in-quiz) .actions .surrender { height:38px!important; font-size:14px!important; }
   }
   .endBtn { border-color:rgba(229,72,77,.5)!important; color:#ff8085!important; }
-  #endModal { position:fixed; inset:0; z-index:46; display:none; align-items:center; justify-content:center;
-              background:rgba(0,0,0,.7); padding:20px; }
-  #endModal.show { display:flex; }
-  #endModal .box { width:100%; max-width:360px; background:var(--bg2); border:1px solid var(--line); border-radius:18px; padding:20px; }
-  #endModal h2 { font-size:19px; margin-bottom:6px; }
-  #endModal .sum { color:var(--muted); font-size:14px; margin-bottom:16px; line-height:1.5; }
-  #endModal button { display:block; width:100%; height:52px; margin-top:8px; border-radius:12px; font-size:16px; font-weight:700;
-                     border:1px solid var(--line); background:var(--surface); color:var(--text); }
-  #endModal .primary { background:var(--accent); color:var(--accentTxt); border:none; }
-  #endModal .danger { background:rgba(229,72,77,.14); border-color:rgba(229,72,77,.55); color:#ff8085; }
-  #endModal .note { font-size:12px; color:var(--muted); text-align:center; margin-top:10px; min-height:16px; }
+  .modal { position:fixed; inset:0; z-index:46; display:none; align-items:center; justify-content:center;
+           background:rgba(0,0,0,.74); padding:20px; }
+  .modal.show { display:flex; }
+  .modal .box { width:100%; max-width:370px; background:var(--bg2); border:1px solid var(--line); border-radius:18px; padding:20px; }
+  .modal h2 { font-size:19px; margin-bottom:6px; }
+  .modal .sum { color:var(--muted); font-size:14px; margin-bottom:14px; line-height:1.5; }
+  .modal button { display:block; width:100%; height:48px; margin-top:8px; border-radius:12px; font-size:15px; font-weight:700;
+                  border:1px solid var(--line); background:var(--surface); color:var(--text); }
+  .modal .primary { background:var(--accent); color:var(--accentTxt); border:none; }
+  .modal .gold { background:rgba(234,179,8,.18); border-color:rgba(234,179,8,.55); color:#f5d35a; }
+  .modal .danger { background:rgba(229,72,77,.14); border-color:rgba(229,72,77,.55); color:#ff8085; }
+  .modal .note { font-size:12px; color:var(--muted); text-align:center; margin-top:10px; min-height:16px; }
+
+  /* Quiz Summary full-screen overlay */
+  #quizSummary { position:fixed; inset:0; z-index:47; display:none; flex-direction:column; background:rgba(11,14,19,.98);
+                 padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px); }
+  #quizSummary.show { display:flex; }
+  #quizSummary header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  #quizSummary h2 { font-size:20px; }
+  .qHero { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; text-align:center; margin-bottom:10px; }
+  .qHero .pct { font-size:40px; font-weight:900; color:var(--accent); line-height:1.1; }
+  .qHero .sub { font-size:13px; color:var(--muted); margin-top:4px; }
+  .qScroll { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding-right:2px; }
+  .qSec { font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); font-weight:700; margin:12px 0 6px; }
+  .qRow { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin-bottom:6px; font-size:13px; }
+  .qRow .top { display:flex; justify-content:space-between; margin-bottom:4px; }
+  .qRow .meter { height:5px; background:rgba(255,255,255,.08); border-radius:99px; overflow:hidden; }
+  .qRow .meter > div { height:100%; border-radius:99px; }
+  .qFoot { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .qFoot button { height:46px; border-radius:12px; font-size:14px; font-weight:700; border:1px solid var(--line);
+                  background:var(--surface); color:var(--text); }
+  .qFoot .primary { background:var(--accent); color:var(--accentTxt); border:none; }
+  .qFoot .gold { background:rgba(234,179,8,.18); border-color:rgba(234,179,8,.55); color:#f5d35a; }
+  .qFoot .full { grid-column:1 / -1; }
+  .qNote { font-size:12px; color:var(--muted); text-align:center; margin-top:6px; min-height:15px; }
 </style>
 </head>
 <body>
@@ -265,13 +326,38 @@
 <main>
   <!-- MODE 1 -->
   <section class="view active" id="strategy">
+    <div class="quizHud" id="quizHud">
+      <div class="qTop">
+        <span class="qTag" id="qTag">QUIZ</span>
+        <span class="qStat"><b id="qProg">0 / 380</b> · Err <b id="qErr">0</b> (<b id="qAcc">–</b>)</span>
+        <button class="qExit" id="qExitBtn">Exit</button>
+      </div>
+      <div class="qBar"><div id="qBarFill"></div></div>
+    </div>
     <div class="stats"><span>Hands: <b id="hands">0</b></span><span>Errors: <b id="errs">0</b></span><span>Accuracy: <b id="acc">–</b></span></div>
-    <div class="toolbar"><button class="revBtn" id="overlapBtn">Overlap</button><button class="revBtn" id="reviewBtn">Review</button><button class="revBtn endBtn" id="endBtn">End Session</button></div>
+    <div class="toolbar">
+      <button class="revBtn" id="overlapBtn">Overlap</button>
+      <button class="revBtn" id="reviewBtn">Review</button>
+      <button class="revBtn quizBtn" id="quizModeBtn">Quiz</button>
+      <button class="revBtn endBtn" id="endBtn">End Session</button>
+    </div>
     <div class="focusBar" id="focusBar" role="group" aria-label="Hand category focus">
       <button class="fBtn active" data-focus="All">All</button>
       <button class="fBtn" data-focus="Hard">Hard</button>
       <button class="fBtn" data-focus="Soft">Soft</button>
       <button class="fBtn" data-focus="Pair">Pairs</button>
+    </div>
+    <div class="softBar" id="softBar" role="group" aria-label="Select soft hands">
+      <button class="sBtn util" id="softAllBtn">Clear</button>
+      <button class="sBtn active" data-val="2">A,2</button>
+      <button class="sBtn active" data-val="3">A,3</button>
+      <button class="sBtn active" data-val="4">A,4</button>
+      <button class="sBtn active" data-val="5">A,5</button>
+      <button class="sBtn active" data-val="6">A,6</button>
+      <button class="sBtn active" data-val="7">A,7</button>
+      <button class="sBtn active" data-val="8">A,8</button>
+      <button class="sBtn active" data-val="9">A,9</button>
+      <button class="sBtn active" data-val="10">A,10</button>
     </div>
     <div class="label">Dealer</div>
     <div class="row" id="dealerRow"></div>
@@ -326,7 +412,7 @@
   </div>
 </div>
 
-<div id="endModal">
+<div id="endModal" class="modal">
   <div class="box">
     <h2>End Session</h2>
     <div class="sum" id="endSum"></div>
@@ -336,6 +422,39 @@
     <button id="endCancel">Cancel</button>
     <div class="note" id="endNote"></div>
   </div>
+</div>
+
+<div id="quizModal" class="modal">
+  <div class="box">
+    <h2 id="qModTitle">Strategy Mastery Quiz</h2>
+    <div class="sum" id="qModDesc"></div>
+    <button class="primary" id="qResumeBtn" style="display:none">Resume Quiz</button>
+    <button class="gold" id="qStartBtn">Start 380-Hand Quiz</button>
+    <button id="qViewPartialBtn" style="display:none">Finish &amp; View Summary</button>
+    <button class="danger" id="qAbandonBtn" style="display:none">Abandon Saved Quiz</button>
+    <button id="qModCancel">Cancel</button>
+  </div>
+</div>
+
+<div id="quizSummary">
+  <header><h2 id="qSumTitle">Quiz Complete</h2><span id="qSumBadge" style="font-size:12px;color:var(--muted)">6D-S17-DAS-LS</span></header>
+  <div class="qHero">
+    <div class="pct" id="qSumPct">–</div>
+    <div class="sub" id="qSumSub"></div>
+  </div>
+  <div class="qScroll">
+    <div class="qSec">Category Breakdown</div>
+    <div id="qSumCats"></div>
+    <div class="qSec" id="qSumErrHdr">Missed Spots</div>
+    <div id="qSumErrs"></div>
+  </div>
+  <div class="qFoot">
+    <button id="qExpCsv">Export Quiz CSV</button>
+    <button id="qCopyPrompt">Copy Coach Prompt</button>
+    <button class="gold full" id="qDrillMissed" style="display:none">Drill Missed Spots</button>
+    <button class="primary full" id="qSumDone">Done</button>
+  </div>
+  <div class="qNote" id="qSumNote"></div>
 </div>
 
 <script>
@@ -486,18 +605,34 @@ function evaluate(p1, p2, up) {
 }
 
 /* ---------- Mode 1 ---------- */
-const APP_VERSION = '0.7', RULES = '6D-S17-DAS-LS', SESSION_KEY = 'bjSession', FOCUS_KEY = 'bjFocus';
+const APP_VERSION = '0.8', RULES = '6D-S17-DAS-LS';
+const SESSION_KEY = 'bjSession', FOCUS_KEY = 'bjFocus', SOFT_KEY = 'bjSoftSel', QUIZ_KEY = 'bjQuiz';
 const FOCUS_MODES = ['All', 'Hard', 'Soft', 'Pair'];
+const ALL_SOFT = [2, 3, 4, 5, 6, 7, 8, 9, 10]; // 9 possible soft hands (10 = 10/J/Q/K)
 let focusMode = (() => {
   try { const f = localStorage.getItem(FOCUS_KEY); if (FOCUS_MODES.includes(f)) return f; } catch (e) {}
   return 'All';
 })();
+let softSel = (() => {
+  try {
+    const a = JSON.parse(localStorage.getItem(SOFT_KEY));
+    if (Array.isArray(a)) {
+      const clean = [...new Set(a.map(Number).filter(v => ALL_SOFT.includes(v)))];
+      if (clean.length) return clean;
+    }
+  } catch (e) {}
+  return [...ALL_SOFT];
+})();
+function saveSoftSel() { try { localStorage.setItem(SOFT_KEY, JSON.stringify(softSel)); } catch (e) {} }
+const softOtherVal = h => h.p1.value === 11 ? h.p2.value : h.p1.value;
+const strategyEl = document.getElementById('strategy');
+
 // Every hand is logged; errors are derived. Session persists in localStorage until ended.
-function newSessionObj() {
+function makeStampId() {
   const d = new Date(), p = n => String(n).padStart(2, '0');
-  return { id: `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`,
-           start: d.toISOString(), hands: [] };
+  return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
 }
+function newSessionObj() { return { id: makeStampId(), start: new Date().toISOString(), hands: [] }; }
 let session = (() => {
   try { const s = JSON.parse(localStorage.getItem(SESSION_KEY)); if (s && Array.isArray(s.hands)) return s; } catch (e) {}
   return newSessionObj();
@@ -519,13 +654,15 @@ function dealCards(mode) {
   if (atCut() || remaining() < 3) newShoe();
   if (mode === 'All') { const p1 = draw(), up = draw(), p2 = draw(); return { p1, p2, up }; }
   if (mode === 'Soft') {
-    let aces = remIdx(c => c.value === 11), nonAces = remIdx(c => c.value !== 11);
-    if (aces.length < 1 || nonAces.length < 1 || remaining() < 3) {
+    if (!softSel.length) return null;
+    const inSel = c => softSel.includes(c.value);
+    let aces = remIdx(c => c.value === 11), mates = remIdx(inSel);
+    if (aces.length < 1 || mates.length < 1 || remaining() < 3) {
       newShoe(); aces = remIdx(c => c.value === 11);
     }
     const aCard = pullAt(aces[cryptoInt(aces.length)]);
-    nonAces = remIdx(c => c.value !== 11);
-    const bCard = pullAt(nonAces[cryptoInt(nonAces.length)]);
+    mates = remIdx(inSel);
+    const bCard = pullAt(mates[cryptoInt(mates.length)]);
     const up = pullAt(shoe.pos + cryptoInt(remaining()));
     const [p1, p2] = cryptoInt(2) ? [aCard, bCard] : [bCard, aCard];
     return { p1, p2, up };
@@ -568,18 +705,353 @@ function dealCards(mode) {
   const up = pullAt(shoe.pos + cryptoInt(remaining()));
   return { p1, p2, up };
 }
+
+function renderSoftBar() {
+  strategyEl.classList.toggle('soft-open', focusMode === 'Soft');
+  document.querySelectorAll('#softBar .sBtn[data-val]').forEach(b =>
+    b.classList.toggle('active', softSel.includes(+b.dataset.val)));
+  document.getElementById('softAllBtn').textContent = softSel.length === ALL_SOFT.length ? 'Clear' : 'All';
+}
+document.querySelectorAll('#softBar .sBtn[data-val]').forEach(b => b.addEventListener('click', () => {
+  if (frozen || isQuizRunning()) return;
+  const v = +b.dataset.val;
+  const idx = softSel.indexOf(v);
+  if (idx >= 0) softSel.splice(idx, 1); else softSel.push(v);
+  saveSoftSel(); renderSoftBar();
+  if (!softSel.length) dealHand();
+  else if (!hand || hand.type !== 'Soft' || !softSel.includes(softOtherVal(hand))) dealHand();
+}));
+document.getElementById('softAllBtn').addEventListener('click', () => {
+  if (frozen || isQuizRunning()) return;
+  softSel = softSel.length === ALL_SOFT.length ? [] : [...ALL_SOFT];
+  saveSoftSel(); renderSoftBar();
+  if (!softSel.length || !hand) dealHand();
+});
+
 function setFocus(mode, redeal) {
   if (!FOCUS_MODES.includes(mode)) return;
   focusMode = mode;
   try { localStorage.setItem(FOCUS_KEY, mode); } catch (e) {}
   document.querySelectorAll('#focusBar .fBtn').forEach(b => b.classList.toggle('active', b.dataset.focus === mode));
-  if (redeal && !frozen && (!hand || (mode !== 'All' && hand.type !== mode))) dealHand();
+  renderSoftBar();
+  if (redeal && !frozen && !isQuizRunning()) {
+    const mismatch = !hand || (mode !== 'All' && hand.type !== mode) ||
+      (mode === 'Soft' && (!softSel.length || !softSel.includes(softOtherVal(hand))));
+    if (mismatch) dealHand();
+  }
 }
 document.querySelectorAll('#focusBar .fBtn').forEach(b =>
   b.addEventListener('click', () => setFocus(b.dataset.focus, true)));
 
+/* ---------- Strategy Mastery Quiz (380 hands: all 290 chart spots + 90 difficult reps) ---------- */
+const HARD_COMBOS = {
+  '8': [[2,3],[2,4],[2,5],[3,4],[2,6],[3,5]],
+  '9': [[2,7],[3,6],[4,5]],
+  '10': [[2,8],[3,7],[4,6]],
+  '11': [[2,9],[3,8],[4,7],[5,6]],
+  '12': [[2,10],[3,9],[4,8],[5,7]],
+  '13': [[3,10],[4,9],[5,8],[6,7]],
+  '14': [[4,10],[5,9],[6,8]],
+  '15': [[5,10],[6,9],[7,8]],
+  '16': [[6,10],[7,9]],
+  '17': [[7,10],[8,9],[8,10],[9,10]]
+};
+// 90 highest-error spots in 6D-S17-DAS-LS (Surrender/S17 traps, Soft doubles & A,7, Hard boundaries, DAS splits)
+const DIFFICULT_SPECS = [
+  ...['7','8','9','10','A'].map(d => ['Hard','16',d]),
+  ...['9','10','A'].map(d => ['Hard','15',d]),
+  ['Hard','17','A'],
+  ...['9','10','A'].map(d => ['Pair','8',d]),
+  ...DEALER.map(d => ['Soft','18',d]),
+  ...['2','3','4','5','6','7'].map(d => ['Soft','17',d]),
+  ...['3','4','5','6'].map(d => ['Soft','16',d]),
+  ...['3','4','5','6'].map(d => ['Soft','15',d]),
+  ...['4','5','6'].map(d => ['Soft','14',d]),
+  ...['4','5','6'].map(d => ['Soft','13',d]),
+  ...['5','6'].map(d => ['Soft','19',d]),
+  ...['2','3','4','5','6','7'].map(d => ['Hard','12',d]),
+  ...['10','A'].map(d => ['Hard','11',d]),
+  ...['9','10','A'].map(d => ['Hard','10',d]),
+  ...['2','3','4','5','6','7'].map(d => ['Hard','9',d]),
+  ...['2','7'].map(d => ['Hard','13',d]),
+  ...['2','7'].map(d => ['Hard','14',d]),
+  ...['6','7','8','9','10','A'].map(d => ['Pair','9',d]),
+  ...['4','5','6','7'].map(d => ['Pair','4',d]),
+  ...['2','3','6','7'].map(d => ['Pair','6',d]),
+  ...['6','7','8'].map(d => ['Pair','7',d]),
+  ...['2','7','8'].map(d => ['Pair','3',d]),
+  ...['2','7','8'].map(d => ['Pair','2',d]),
+  ...['9','10'].map(d => ['Pair','5',d])
+];
+const DIFF_SET = new Set(DIFFICULT_SPECS.map(([t, k, d]) => `${t}:${k}:${d}`));
+
+function cryptoShuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) { const j = cryptoInt(i + 1); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  return arr;
+}
+function buildFullQuizQueue() {
+  const q = [];
+  const add = (t, k, d) => q.push({ t, k, d, diff: DIFF_SET.has(`${t}:${k}:${d}`) });
+  // All 290 chart situations (100 Hard + 90 Soft incl. Soft 21 + 100 Pair)
+  for (const k of ['8','9','10','11','12','13','14','15','16','17']) for (const d of DEALER) add('Hard', k, d);
+  for (const k of ['13','14','15','16','17','18','19','20','21']) for (const d of DEALER) add('Soft', k, d);
+  for (const k of ['2','3','4','5','6','7','8','9','10','A']) for (const d of DEALER) add('Pair', k, d);
+  // +90 extra difficult-spot reps = 380 hands total
+  for (const [t, k, d] of DIFFICULT_SPECS) add(t, k, d);
+  return cryptoShuffle(q);
+}
+function dealQuizSpec(spec) {
+  const du = spec.d === 'A' ? 11 : +spec.d;
+  let v1, v2;
+  if (spec.t === 'Pair') {
+    v1 = v2 = (spec.k === 'A' ? 11 : +spec.k);
+  } else if (spec.t === 'Soft') {
+    v1 = 11; v2 = +spec.k - 11;
+  } else {
+    const combos = (spec.k === '17' && spec.d === 'A') ? [[7,10],[8,9]] : HARD_COMBOS[spec.k];
+    [v1, v2] = combos[cryptoInt(combos.length)];
+  }
+  const need = {};
+  for (const v of [v1, v2, du]) need[v] = (need[v] || 0) + 1;
+  const hasEnough = () => {
+    if (atCut() || remaining() < 3) return false;
+    const avail = {};
+    for (let i = shoe.pos; i < shoe.cards.length; i++) { const v = shoe.cards[i].value; avail[v] = (avail[v] || 0) + 1; }
+    return Object.keys(need).every(v => (avail[v] || 0) >= need[v]);
+  };
+  if (!hasEnough()) newShoe();
+  const pullVal = v => { const pool = remIdx(c => c.value === v); return pullAt(pool[cryptoInt(pool.length)]); };
+  const c1 = pullVal(v1), c2 = pullVal(v2), up = pullVal(du);
+  const [p1, p2] = cryptoInt(2) ? [c1, c2] : [c2, c1];
+  return { p1, p2, up };
+}
+
+let quizState = (() => {
+  try {
+    const q = JSON.parse(localStorage.getItem(QUIZ_KEY));
+    if (q && Array.isArray(q.queue) && Array.isArray(q.log)) return q;
+  } catch (e) {}
+  return null;
+})();
+function saveQuiz() {
+  try {
+    if (quizState) localStorage.setItem(QUIZ_KEY, JSON.stringify(quizState));
+    else localStorage.removeItem(QUIZ_KEY);
+  } catch (e) {}
+}
+const isQuizRunning = () => !!(quizState && quizState.active && !quizState.done);
+
+function updateQuizBtn() {
+  const btn = document.getElementById('quizModeBtn');
+  const paused = quizState && !quizState.active && !quizState.done && quizState.idx > 0;
+  btn.textContent = paused ? 'Resume' : 'Quiz';
+}
+function updateQuizHud() {
+  if (!quizState) return;
+  const total = quizState.queue.length, done = quizState.idx;
+  const errs = quizState.log.filter(h => !h.correct).length;
+  const acc = quizState.log.length ? Math.round((quizState.log.length - errs) / quizState.log.length * 100) + '%' : '–';
+  document.getElementById('qTag').textContent = quizState.kind === 'missed' ? 'MISSED DRILL' : 'QUIZ';
+  document.getElementById('qProg').textContent = `${Math.min(done + 1, total)} / ${total}`;
+  document.getElementById('qErr').textContent = errs;
+  document.getElementById('qAcc').textContent = acc;
+  document.getElementById('qBarFill').style.width = (done / total * 100) + '%';
+}
+function enterQuizUI() {
+  strategyEl.classList.add('in-quiz');
+  updateQuizHud(); updateQuizBtn();
+}
+function leaveQuizUI() {
+  strategyEl.classList.remove('in-quiz');
+  updateQuizBtn(); renderSoftBar();
+}
+function startNewQuiz(queue, kind) {
+  quizState = {
+    id: makeStampId(), kind: kind || 'full', active: true, done: false,
+    start: new Date().toISOString(), end: null, queue, idx: 0, log: []
+  };
+  saveQuiz();
+  document.getElementById('quizModal').classList.remove('show');
+  document.getElementById('quizSummary').classList.remove('show');
+  enterQuizUI(); dealHand();
+}
+function finishQuiz() {
+  if (!quizState) return;
+  quizState.active = false; quizState.done = true;
+  if (!quizState.end) quizState.end = new Date().toISOString();
+  saveQuiz(); leaveQuizUI(); showQuizSummary();
+}
+function fmtDur(ms) {
+  const s = Math.max(1, Math.round(ms / 1000)), m = Math.floor(s / 60), r = s % 60;
+  return m ? `${m}m ${r}s` : `${r}s`;
+}
+function showQuizSummary() {
+  if (!quizState) return;
+  const log = quizState.log, n = log.length, errs = log.filter(h => !h.correct);
+  const pct = n ? (n - errs.length) / n * 100 : 0;
+  const ms = Math.max(1000, new Date(quizState.end || Date.now()) - new Date(quizState.start));
+  const avg = n ? (ms / 1000 / n).toFixed(1) : '0.0';
+  document.getElementById('qSumTitle').textContent =
+    quizState.kind === 'missed' ? 'Missed Drill Summary' : (n >= quizState.queue.length ? 'Quiz Complete' : 'Quiz Summary');
+  const pctEl = document.getElementById('qSumPct');
+  pctEl.textContent = n ? pct.toFixed(1) + '%' : '–';
+  pctEl.style.color = pct >= 95 ? 'var(--accent)' : pct >= 85 ? '#f5d35a' : '#ff8085';
+  document.getElementById('qSumSub').textContent =
+    `${n - errs.length} / ${n} correct · ${errs.length} error${errs.length === 1 ? '' : 's'} · ${fmtDur(ms)} (${avg}s/hand)`;
+
+  const catRow = (name, arr) => {
+    if (!arr.length) return '';
+    const ok = arr.filter(h => h.correct).length, p = Math.round(ok / arr.length * 100);
+    const col = p >= 95 ? '#2dd4bf' : p >= 85 ? '#eab308' : '#e5484d';
+    return `<div class="qRow"><div class="top"><span><b>${name}</b></span><span>${ok}/${arr.length} (${p}%)</span></div>` +
+           `<div class="meter"><div style="width:${p}%;background:${col}"></div></div></div>`;
+  };
+  document.getElementById('qSumCats').innerHTML = [
+    catRow('Difficult Spots', log.filter(h => h.diff)),
+    catRow('Hard Hands', log.filter(h => h.handType === 'Hard')),
+    catRow('Soft Hands', log.filter(h => h.handType === 'Soft')),
+    catRow('Pairs', log.filter(h => h.handType === 'Pair')),
+    catRow('Late Surrender Spots', log.filter(h => h.correctAction === 'SURRENDER'))
+  ].join('');
+
+  const errHdr = document.getElementById('qSumErrHdr'), errBox = document.getElementById('qSumErrs');
+  const drillBtn = document.getElementById('qDrillMissed');
+  if (!errs.length) {
+    errHdr.textContent = 'Missed Spots (0)';
+    errBox.innerHTML = `<div class="empty" style="margin:18px 0;color:var(--accent);opacity:1">Flawless 100%! Zero mistakes across ${n} hands.</div>`;
+    drillBtn.style.display = 'none';
+  } else {
+    // Group mistakes by situation (specKey) and sort by count descending
+    const grouped = {};
+    for (const e of errs) {
+      const g = grouped[e.specKey] || (grouped[e.specKey] = {
+        specKey: e.specKey, label: e.handLabel, up: e.dealerUpcard, correct: e.correctAction,
+        diff: e.diff, count: 0, chosen: {}
+      });
+      g.count++; g.chosen[e.userAction] = (g.chosen[e.userAction] || 0) + 1;
+    }
+    const items = Object.values(grouped).sort((a, b) => b.count - a.count);
+    errHdr.textContent = `Missed Spots (${items.length} unique · ${errs.length} total)`;
+    errBox.innerHTML = items.map(g => {
+      const picks = Object.entries(g.chosen).map(([a, c]) => c > 1 ? `${a} ×${c}` : a).join(', ');
+      const tag = g.diff ? ' <span style="color:#f5d35a;font-size:11px">★ Tough</span>' : '';
+      return `<div class="err"><div class="top"><span>${g.label} vs ${g.up}${tag}</span>` +
+             `<span class="t">Missed ${g.count}×</span></div>` +
+             `You: <span class="bad">${picks}</span> · Correct: <span class="ok">${g.correct}</span></div>`;
+    }).join('');
+    drillBtn.textContent = `Drill ${items.length} Missed Spot${items.length === 1 ? '' : 's'} (${items.length * 3} hands)`;
+    drillBtn.style.display = 'block';
+  }
+  document.getElementById('qSumNote').textContent = '';
+  document.getElementById('quizSummary').classList.add('show');
+}
+
+const quizModal = document.getElementById('quizModal');
+function openQuizModal(fromExit) {
+  const hasSaved = quizState && !quizState.done && quizState.idx < quizState.queue.length;
+  const resumeBtn = document.getElementById('qResumeBtn');
+  const startBtn = document.getElementById('qStartBtn');
+  const partialBtn = document.getElementById('qViewPartialBtn');
+  const abandonBtn = document.getElementById('qAbandonBtn');
+  if (fromExit && quizState) {
+    document.getElementById('qModTitle').textContent = 'Pause or Exit Quiz?';
+    document.getElementById('qModDesc').innerHTML =
+      `Progress saved at hand <b>${quizState.idx} / ${quizState.queue.length}</b>.<br>` +
+      `You can return to Free Practice and resume anytime, view your summary now, or abandon this quiz.`;
+    resumeBtn.textContent = 'Pause & Return to Practice';
+    resumeBtn.dataset.mode = 'pause';
+    resumeBtn.style.display = 'block';
+    startBtn.style.display = 'none';
+    partialBtn.style.display = quizState.log.length ? 'block' : 'none';
+    abandonBtn.textContent = 'Abandon Quiz';
+    abandonBtn.style.display = 'block';
+  } else if (hasSaved) {
+    document.getElementById('qModTitle').textContent = 'Quiz In Progress';
+    document.getElementById('qModDesc').innerHTML =
+      `You have a saved ${quizState.kind === 'missed' ? 'Missed Drill' : 'Mastery Quiz'} at hand <b>${quizState.idx} / ${quizState.queue.length}</b>.`;
+    resumeBtn.textContent = `Resume (Hand ${quizState.idx + 1} / ${quizState.queue.length})`;
+    resumeBtn.dataset.mode = 'resume';
+    resumeBtn.style.display = 'block';
+    startBtn.textContent = 'Start Fresh 380-Hand Quiz';
+    startBtn.style.display = 'block';
+    partialBtn.style.display = quizState.log.length ? 'block' : 'none';
+    abandonBtn.textContent = 'Abandon Saved Quiz';
+    abandonBtn.style.display = 'block';
+  } else {
+    document.getElementById('qModTitle').textContent = 'Strategy Mastery Quiz';
+    document.getElementById('qModDesc').innerHTML =
+      `<b>380 hands</b> covering all <b>290</b> unique 6D-S17-DAS-LS situations (Hard, Soft, Pairs × all 10 dealer upcards), ` +
+      `plus <b>90 extra reps</b> on the toughest spots (Soft doubles &amp; A,7, Late Surrenders, S17 traps, Hard 9–12 boundaries, DAS splits).<br><br>` +
+      `Progress auto-saves so you can pause and resume anytime.`;
+    resumeBtn.style.display = 'none';
+    startBtn.textContent = 'Start 380-Hand Quiz';
+    startBtn.style.display = 'block';
+    partialBtn.style.display = 'none';
+    abandonBtn.style.display = 'none';
+  }
+  quizModal.classList.add('show');
+}
+document.getElementById('quizModeBtn').addEventListener('click', () => { if (!frozen) openQuizModal(false); });
+document.getElementById('qExitBtn').addEventListener('click', () => { if (!frozen) openQuizModal(true); });
+document.getElementById('qModCancel').addEventListener('click', () => quizModal.classList.remove('show'));
+document.getElementById('qResumeBtn').addEventListener('click', e => {
+  quizModal.classList.remove('show');
+  if (!quizState) return;
+  if (e.target.dataset.mode === 'pause') {
+    quizState.active = false; saveQuiz(); leaveQuizUI(); dealHand();
+  } else {
+    quizState.active = true; saveQuiz(); enterQuizUI(); dealHand();
+  }
+});
+document.getElementById('qStartBtn').addEventListener('click', () => {
+  if (quizState && !quizState.done && quizState.idx > 0 && !confirm('Replace your saved quiz progress with a fresh 380-hand quiz?')) return;
+  startNewQuiz(buildFullQuizQueue(), 'full');
+});
+document.getElementById('qViewPartialBtn').addEventListener('click', () => {
+  quizModal.classList.remove('show'); finishQuiz();
+});
+document.getElementById('qAbandonBtn').addEventListener('click', () => {
+  if (!confirm('Discard this quiz and its progress?')) return;
+  quizState = null; saveQuiz(); quizModal.classList.remove('show'); leaveQuizUI(); dealHand();
+});
+document.getElementById('qDrillMissed').addEventListener('click', () => {
+  if (!quizState) return;
+  const seen = new Set(), specs = [];
+  for (const e of quizState.log) {
+    if (!e.correct && e.specKey && !seen.has(e.specKey)) {
+      seen.add(e.specKey);
+      const [t, k, d] = e.specKey.split(':');
+      for (let r = 0; r < 3; r++) specs.push({ t, k, d, diff: DIFF_SET.has(e.specKey) });
+    }
+  }
+  if (specs.length) startNewQuiz(cryptoShuffle(specs), 'missed');
+});
+document.getElementById('qSumDone').addEventListener('click', () => {
+  document.getElementById('quizSummary').classList.remove('show');
+  quizState = null; saveQuiz(); leaveQuizUI(); dealHand();
+});
+
 function dealHand() {
-  const { p1, p2, up } = dealCards(focusMode);
+  if (isQuizRunning()) {
+    if (quizState.idx >= quizState.queue.length) { finishQuiz(); return; }
+    const spec = quizState.queue[quizState.idx];
+    const { p1, p2, up } = dealQuizSpec(spec);
+    hand = { p1, p2, up, ...evaluate(p1, p2, up), quizSpec: spec };
+    document.getElementById('dealerRow').innerHTML = cardHTML(up);
+    document.getElementById('playerRow').innerHTML = cardHTML(p1) + cardHTML(p2);
+    document.getElementById('handInfo').textContent = hand.label + ' vs ' + key(up);
+    updateQuizHud();
+    return;
+  }
+  const dealt = dealCards(focusMode);
+  if (!dealt) {
+    hand = null;
+    document.getElementById('dealerRow').innerHTML = '';
+    document.getElementById('playerRow').innerHTML = '';
+    document.getElementById('handInfo').textContent = 'Select one or more soft hands above';
+    return;
+  }
+  const { p1, p2, up } = dealt;
   hand = { p1, p2, up, ...evaluate(p1, p2, up) };
   document.getElementById('dealerRow').innerHTML = cardHTML(up);
   document.getElementById('playerRow').innerHTML = cardHTML(p1) + cardHTML(p2);
@@ -595,13 +1067,21 @@ function answer(act) {
   if (frozen || !hand) return;
   const correct = act === hand.action;
   const total = hand.p1.value + hand.p2.value;
-  session.hands.push({
+  const entry = {
     timestamp: new Date().toISOString(), handType: hand.type, handLabel: hand.label,
     playerHand: `${hand.p1.rank}${hand.p1.suit} ${hand.p2.rank}${hand.p2.suit}`,
     playerTotal: total === 22 ? 12 : total, dealerUpcard: key(hand.up),
     userAction: ACT_NAME[act], correctAction: ACT_NAME[hand.action], correct, rules: RULES
-  });
-  saveSession(); updateStats();
+  };
+  if (isQuizRunning()) {
+    const sp = hand.quizSpec;
+    quizState.log.push({ ...entry, diff: !!sp.diff, specKey: `${sp.t}:${sp.k}:${sp.d}` });
+    quizState.idx++;
+    saveQuiz(); updateQuizHud();
+  } else {
+    session.hands.push(entry);
+    saveSession(); updateStats();
+  }
   if (correct) {
     flash('green'); dealHand();
   } else {
@@ -619,6 +1099,7 @@ document.getElementById('wrong').addEventListener('click', () => {
   frozen = false; dealHand();
 });
 window.bjSession = () => session; // inspect from console
+window.bjQuiz = () => quizState;
 
 /* ---------- Error review screen ---------- */
 const reviewEl = document.getElementById('review');
@@ -640,7 +1121,7 @@ document.getElementById('reviewBtn').addEventListener('click', () => { renderRev
 document.getElementById('revClose').addEventListener('click', () => reviewEl.classList.remove('show'));
 document.getElementById('revClear').addEventListener('click', () => { reviewEl.classList.remove('show'); openEnd(); });
 
-/* ---------- End Session: export / coach / clear ---------- */
+/* ---------- End Session & Quiz CSV Export / Coaching Prompt ---------- */
 const endModal = document.getElementById('endModal'), endNote = document.getElementById('endNote');
 function openEnd() {
   const n = session.hands.length, e = getErrors().length;
@@ -654,36 +1135,45 @@ function closeEnd() { endModal.classList.remove('show'); }
 function clearSession() { session = newSessionObj(); saveSession(); updateStats(); closeEnd(); dealHand(); }
 
 const csvCell = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-function buildCSV() {
+function buildCSVRows(id, hands) {
   const head = ['session_id','timestamp','hand_type','hand_label','player_hand','player_total','dealer_upcard',
                 'user_action','correct_action','correct','rules','app_version'];
-  const rows = session.hands.map(h => [session.id, h.timestamp, h.handType, h.handLabel, h.playerHand, h.playerTotal,
+  const rows = hands.map(h => [id, h.timestamp, h.handType, h.handLabel, h.playerHand, h.playerTotal,
     h.dealerUpcard, h.userAction, h.correctAction, h.correct ? 'Y' : 'N', h.rules || '6D-S17-DAS', APP_VERSION]);
   return [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
 }
-function csvName() {
+function buildCSV() { return buildCSVRows(session.id, session.hands); }
+function csvName(prefix) {
   const d = new Date(), p = n => String(n).padStart(2, '0');
-  return `blackjack-strategy-session-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.csv`;
+  return `blackjack-strategy-${prefix || 'session'}-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.csv`;
 }
 function downloadFallback(blob, name) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
-document.getElementById('endExport').addEventListener('click', () => {
-  if (!session.hands.length) { endNote.textContent = 'Nothing to export yet.'; return; }
-  const name = csvName(), blob = new Blob([buildCSV()], { type: 'text/csv' });
+function exportCSV(id, hands, prefix, noteEl, onSuccess) {
+  if (!hands.length) { noteEl.textContent = 'Nothing to export yet.'; return; }
+  const name = csvName(prefix), blob = new Blob([buildCSVRows(id, hands)], { type: 'text/csv' });
   const file = new File([blob], name, { type: 'text/csv' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     navigator.share({ files: [file], title: name })            // iOS share sheet: Files, AirDrop, Gemini…
-      .then(() => clearSession())
-      .catch(err => { endNote.textContent = err && err.name === 'AbortError'
-        ? 'Export cancelled. Session kept.' : 'Share failed. Session kept.'; });
+      .then(() => { if (onSuccess) onSuccess(name); })
+      .catch(err => { noteEl.textContent = err && err.name === 'AbortError'
+        ? 'Export cancelled.' : 'Share failed.'; });
   } else {
     downloadFallback(blob, name);
-    endNote.textContent = 'Downloaded ' + name;
-    setTimeout(clearSession, 800);
+    noteEl.textContent = 'Downloaded ' + name;
+    if (onSuccess) setTimeout(() => onSuccess(name), 800);
   }
+}
+document.getElementById('endExport').addEventListener('click', () =>
+  exportCSV(session.id, session.hands, 'session', endNote, clearSession));
+document.getElementById('qExpCsv').addEventListener('click', () => {
+  if (!quizState) return;
+  const noteEl = document.getElementById('qSumNote');
+  exportCSV(quizState.id, quizState.log, 'quiz', noteEl, name => { noteEl.textContent = 'Exported ' + name; });
 });
+
 const COACH_PROMPT = `I'm practicing blackjack basic strategy for a 6-deck, dealer stands on soft 17, double after split, late surrender game. ` +
   `Attached is a CSV of my practice session(s); each row is one hand with my action and the correct action. Please:\n` +
   `1. Summarize my overall accuracy and accuracy by hand type (hard, soft, pairs).\n` +
@@ -691,11 +1181,13 @@ const COACH_PROMPT = `I'm practicing blackjack basic strategy for a 6-deck, deal
   `3. Look for patterns in my mistakes (e.g., too passive, too aggressive, missed doubles, splits, or surrenders).\n` +
   `4. Explain the reasoning behind the correct play for my top 5 recurring mistakes.\n` +
   `5. Suggest a focused drill plan for my next sessions. If multiple sessions are included, show my progress over time.`;
-document.getElementById('endPrompt').addEventListener('click', () => {
-  const done = () => endNote.textContent = 'Coaching prompt copied. Paste it into Gemini with your CSV.';
+function copyCoachPrompt(noteEl) {
+  const done = () => noteEl.textContent = 'Coaching prompt copied. Paste it into Gemini with your CSV.';
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(COACH_PROMPT).then(done, () => prompt('Copy this prompt:', COACH_PROMPT));
   else prompt('Copy this prompt:', COACH_PROMPT);
-});
+}
+document.getElementById('endPrompt').addEventListener('click', () => copyCoachPrompt(endNote));
+document.getElementById('qCopyPrompt').addEventListener('click', () => copyCoachPrompt(document.getElementById('qSumNote')));
 document.getElementById('endClear').addEventListener('click', () => {
   if (confirm('Permanently clear this session without saving? This cannot be undone.')) clearSession();
 });
@@ -774,7 +1266,10 @@ setOverlap((() => { try { return localStorage.getItem('bjOverlap') !== '0'; } ca
 overlapBtn.addEventListener('click', () => setOverlap(!playerRowEl.classList.contains('overlap')));
 
 setFocus(focusMode, false);
-newShoe(); updateStats(); dealHand();
+newShoe(); updateStats(); updateQuizBtn();
+if (quizState && quizState.active && !quizState.done) { enterQuizUI(); dealHand(); }
+else if (quizState && quizState.done) { dealHand(); showQuizSummary(); }
+else dealHand();
 })();
 </script>
 </body>
